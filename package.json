@@ -1,0 +1,24 @@
+{
+  "name": "desktop-companion-connectors",
+  "version": "0.20.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.build.json && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "ipaddr.js": "2.5.0",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "electron": "45.0.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "companionRevision": "r1"
+}

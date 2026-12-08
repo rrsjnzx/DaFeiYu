@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>大肥鱼 · 小窗</title>
+  <link rel="stylesheet" href="live2d/pet-live2d.css">
+</head>
+<body>
+  <main class="pet">
+    <div id="pet-speech" class="speech" role="status" aria-live="polite" hidden></div>
+    <div class="portrait" role="button" tabindex="0" aria-label="抚摸大肥鱼">
+      <canvas id="live2d-canvas"></canvas>
+      <p id="pet-status" class="status" role="status">大肥鱼正在过来…</p>
+    </div>
+    <button id="away-sign" class="away-sign" type="button" title="去小屋找她" hidden>
+      <span class="sign-ring" aria-hidden="true"></span>
+      <span class="sign-place" id="away-place"></span>
+      <span class="sign-activity" id="away-activity" hidden></span>
+      <span class="sign-link">去找她 <span aria-hidden="true">↗</span></span>
+    </button>
+    <span id="pet-touch" class="touch-cue" aria-hidden="true" hidden>♡</span>
+    <button id="summon-bell" type="button" title="呼唤大肥鱼" aria-label="呼唤大肥鱼" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10.5 5V4a1.5 1.5 0 0 1 3 0v1"/>
+        <path fill="#f1cb80" d="M6.1 11.8a5.9 5.9 0 0 1 11.8 0c0 2.3.8 3.7 2 5.1.4.5.1 1.1-.5 1.1H4.6c-.6 0-.9-.6-.5-1.1 1.2-1.4 2-2.8 2-5.1Z"/>
+        <path d="M10 20a2.2 2.2 0 0 0 4 0"/>
+      </svg>
+    </button>
+    <span id="summon-feedback" role="status" aria-live="polite" aria-atomic="true"></span>
+    <button id="pet-more" type="button" aria-label="小窗菜单" popovertarget="pet-menu" title="小窗菜单"><i></i><i></i><i></i></button>
+    <nav id="pet-menu" popover="auto" aria-label="小窗菜单">
+      <button id="pet-chat" type="button">聊天</button>
+      <button id="pet-room" type="button" hidden>进小屋</button>
+      <label for="pet-pose">动作 <select id="pet-pose" aria-label="动作">
+        <option value="idle">随心</option><option value="nod">点点头</option>
+        <option value="tilt">歪头</option><option value="shake">摇摇头</option><option value="wave">举手</option>
+      </select></label>
+      <button id="pet-stickers" type="button">表情包</button>
+      <label for="knock-sound"><input type="checkbox" id="knock-sound"> 呼唤铃声</label>
+      <button id="pet-zoom" type="button">放大</button>
+    </nav>
+    <section id="stickers" class="stickers" aria-label="大肥鱼表情包" hidden>
+      <div class="sticker-heading"><strong>表情包</strong><button id="stickers-close" type="button" aria-label="关闭表情包">关闭</button></div>
+      <div class="sticker-groups" role="group" aria-label="表情包样式">
+        <button type="button" data-group="square" aria-pressed="true">方形贴纸</button>
+        <button type="button" data-group="full" aria-pressed="false">全身原图</button>
+        <button type="button" data-group="portrait" aria-pressed="false">旧半身</button>
+      </div>
+      <input id="sticker-search" type="search" placeholder="搜索心情或表情编号" aria-label="搜索表情包">
+      <div id="sticker-grid" class="sticker-grid"></div>
+      <p id="sticker-feedback" class="sticker-feedback" role="status">点击图片可复制，随后粘贴使用</p>
+    </section>
+  </main>
+  <script type="module" src="live2d/pet-live2d.mjs"></script>
+</body>
+</html>

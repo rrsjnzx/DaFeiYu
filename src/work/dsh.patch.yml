@@ -1,0 +1,38 @@
+- id: system-prompt
+  config:
+    personaPrefix: __COMPANION_PERSONA_JSON__
+    personaSuffix: '工作目录为 {{cwd}}。只在这个目录写入。不要读取父目录的项目指令、聊天或记忆；需要外部资料路径时请在结果中说明缺失条件。本工作接入没有浏览器或桌面UI验证通道，不启动浏览器或可见窗口；可以验证文件和脚本逻辑，并如实说明显示效果未验。工具被环境策略拒绝时不要换程序重试绕过，保留限制并汇报。'
+- id: llm-deepseek
+  config:
+    thinking: disabled
+    maxTokens: 32768
+- id: approval
+  config:
+    policy: never
+- id: permission
+  config:
+    defaultPreset: companion-work
+    presets:
+      companion-work:
+        sandbox: workspace-write
+        approval: never
+- id: agent-instructions
+  disabled: true
+- id: skill-filesystem
+  disabled: true
+- id: session-telemetry-otel
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-subagent-list-agents
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: tool-ralph
+  disabled: true
+- id: tool-goal
+  disabled: true

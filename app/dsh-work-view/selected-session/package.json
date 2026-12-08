@@ -1,0 +1,7 @@
+{
+  "name": "dafeiyu-dsh-selection",
+  "version": "0.18.0",
+  "main": "index.cjs",
+  "exports": {".": "./index.cjs", "./client": "./client.js"},
+  "dsh": {"client": {"platform": "web", "inject": ["@deepseek-ai/dsh-api-session-controller"]}}
+}

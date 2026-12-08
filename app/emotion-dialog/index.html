@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" class="desktop-persona">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>大肥鱼 · 聊天</title><link rel="icon" href="skin/dsh.ico">
+<link rel="stylesheet" href="dialog.css"><link rel="stylesheet" href="../../life-room-fixed-v3.2/work-report.css"><link rel="stylesheet" href="kaomoji-stage.css"><link rel="stylesheet" href="../../life-room-fixed-v3.2/feeling-journal.css"><link rel="stylesheet" href="affect-drawer.css"></head>
+<body><button id="game-chat-tab" type="button" aria-label="展开游戏陪聊" title="展开游戏陪聊">大肥鱼</button><main class="companion-layout">
+ <section class="companion-dialog" aria-label="与大肥鱼聊天">
+ <img class="dialog-crest" src="skin/frame-shape.svg" alt="" draggable="false" title="拖动对话框">
+ <img class="dialog-tail" src="skin/tail-shape.svg" alt="" draggable="false">
+ <div class="expression-region">
+  <div id="chat-face" class="placard-face" role="img" aria-label="大肥鱼的表情"></div>
+  <span id="chat-caption" class="sr-only"></span>
+ </div>
+ <div class="dialogue-panel"><header class="chat-heading">
+  <nav id="history-pager" aria-label="聊天分页" hidden><button id="history-prev" type="button" aria-label="上一页" title="上一页">‹</button><select id="history-page" aria-label="聊天记录页码"></select><button id="history-next" type="button" aria-label="下一页" title="下一页">›</button><button id="history-latest" type="button" hidden>最新</button></nav>
+  <div class="dialog-handle" title="拖动对话框"><span aria-hidden="true"></span></div>
+  <div class="window-actions"><button id="compact-window" type="button" aria-label="缩小对话框" title="缩小对话框" aria-pressed="false">↘</button><button id="minimize-window" type="button" aria-label="最小化" title="最小化">−</button><button id="close-window" type="button" aria-label="关闭" title="关闭">×</button></div>
+ </header>
+ <div class="history-body"><nav id="history-rail" aria-label="定位本页消息" hidden></nav><output id="history-peek" aria-hidden="true" hidden></output>
+ <section id="chat-log" class="chat-log" aria-label="聊天记录" tabindex="0"><button id="history-retry" type="button" hidden>重新载入早期记录</button><div id="chat-empty"><p>嗯哼，本鱼在这儿。</p></div><div id="chat-messages"></div>
+  <aside id="login-card" aria-label="本机登录" hidden><div class="login-heading"><strong id="login-title"></strong><button id="login-close" type="button" aria-label="关闭登录卡片">×</button></div>
+   <p id="login-state" role="status"></p><img id="login-code" alt="当前登录二维码" draggable="false" hidden>
+   <button id="installation-options" type="button" hidden>填写模型密钥和 QQ 号码</button>
+   <details id="qq-transport-options" hidden><summary>绑定 QQ 账号</summary>
+    <form id="qq-transport-form"><label>角色 QQ 号<input name="role" required inputmode="numeric"></label><label>主人 QQ 号<input name="owner" required inputmode="numeric"></label>
+     <button type="submit">保存并连接</button></form>
+   </details>
+   <div id="login-choices" hidden><button type="button" data-login="qq">QQ</button><button type="button" data-login="bilibili">B站</button><button type="button" data-login="tonghuashun">同花顺</button></div>
+   <button id="login-retry" type="button" hidden>重新获取</button>
+  </aside></section></div>
+ <footer><section id="comment-approvals" class="comment-approvals" aria-label="待批准评论" hidden></section><p id="chat-status" role="status"></p>
+  <form id="chat-form"><div id="input-images" aria-label="待发送图片" hidden></div><label class="sr-only" for="chat-input">对大肥鱼说</label><textarea id="chat-input" rows="2" maxlength="4000" placeholder="说点什么…" aria-keyshortcuts="Enter Shift+Enter Escape" disabled></textarea><div class="composer-actions"><button id="attach-image" type="button" aria-label="添加图片" title="添加图片">＋</button><button id="chat-stop" class="primary" type="button" hidden>停止</button><button id="chat-send" class="primary" type="submit" aria-label="发送" title="发送 · Enter" disabled>↑</button></div></form>
+ </footer></div>
+ <span id="dialog-resize" title="拖动调整大小" aria-hidden="true"></span>
+ <aside id="affect-drawer" aria-label="情绪面板">
+ <details id="chat-menu"><summary aria-label="更多设置" title="更多设置">•••</summary><div class="menu-body">
+  <section class="account-settings" aria-label="账号状态"><div class="login-heading"><strong>账号状态</strong><button id="account-refresh" type="button">刷新</button></div>
+   <div><p id="qq-status">QQ · 待核对</p><button data-login="qq" type="button">登录</button></div>
+   <div><p id="bilibili-status">B站 · 待核对</p><button data-login="bilibili" type="button">登录</button></div>
+   <div><p id="tonghuashun-status">同花顺 · 待核对</p><button data-login="tonghuashun" type="button">登录</button></div>
+  </section>
+  <div id="connected-tools">
+  <button id="open-room" type="button">进入潮窗小屋</button>
+  <p class="scope">与 QQ 共用角色记忆，聊天记录各自保留。<br>这里设置的提醒只在本窗口显示。</p><button id="new-chat" type="button">开始新话题（记忆保留）</button>
+  <label for="comment-mode">评论权限 · B站 / 同花顺</label><select id="comment-mode" aria-label="评论权限"><option value="approval">逐条批准</option><option value="autonomous">自主发布</option></select>
+  <p id="comment-mode-note" class="scope">逐条批准先展示具体评论；自主发布由她决定。明确只读时不会发，QQ与这里共用。</p>
+  <label class="setting-toggle"><input id="local-reminders" type="checkbox"> 本地时间提醒</label>
+  <label class="setting-toggle"><input id="local-compression" type="checkbox"> 自动整理记忆</label>
+  <label class="setting-toggle"><input id="local-learning" type="checkbox"> 从反馈学习做事方法</label>
+  <p id="learning-status" class="scope"></p>
+  <button id="retry-learning" type="button" hidden>重试未完成的复盘</button>
+  <details class="memory-details"><summary>四区记忆</summary><div id="memory-view"></div></details>
+  <details class="memory-details"><summary>本地记忆备份</summary><p id="backup-status">读取备份状态…</p><button id="memory-backup" type="button">备份记忆和工作</button><button id="backup-folder" type="button">打开备份库</button><p>后台自动保存角色记忆。换机前手动备份一次，可带走工作文件和操作账本。</p></details>
+  <label class="setting-toggle"><input id="dsh-enabled" type="checkbox"> 工作与应用连接</label>
+  <p id="dsh-status" class="scope">工作细节独立保存，本鱼只看简报。</p>
+  <details><summary>运行时长与模型额度</summary>
+  <label for="runtime-mode">新工作允许运行时长</label><select id="runtime-mode"><option value="intelligent">智能 · 按目标与进展判断</option><option value="limit">自定最长时间</option></select>
+  <label id="runtime-limit-field" hidden>最多分钟 <input id="runtime-minutes" type="number" min="1" max="1440" step="1" placeholder="输入分钟数"></label><button id="runtime-save" type="button">保存时长设置</button>
+  <p id="runtime-note" class="scope">智能模式不预设固定时长；上限允许提前完成。只影响新工作。</p>
+  <p id="model-usage" class="scope">模型额度尚未读取</p><button id="usage-refresh" type="button">刷新余额与用量</button>
+  </details>
+  <label class="setting-toggle"><input id="agency-enabled" type="checkbox"> 自主生活与工作跟进（使用模型额度）</label>
+  <p id="agency-status" class="scope"></p>
+  <button id="dsh-cancel" type="button" hidden>停止当前工作</button>
+  <button id="personal-folder" type="button">打开她的个人工作区</button>
+  <button id="dsh-folder" type="button">打开工作文件夹</button>
+  </div>
+  <label for="preview-emotion">颜文字图册</label><select id="preview-emotion" aria-label="预览颜文字"><option value="">跟随当前心情</option></select>
+  <button id="return-live" type="button">跟随当前心情</button><p id="usage" class="scope"></p>
+ </div></details></aside>
+</section></main><script type="module" src="window-controls.mjs"></script><script type="module" src="renderer.mjs"></script></body></html>

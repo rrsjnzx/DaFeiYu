@@ -1,0 +1,81 @@
+#room-dialog {
+  --ink:#213e69; --edge:#516f9c; --paper:#fffaf0;
+  position:fixed; inset:0; margin:auto; padding:0; width:100%; height:100%;
+  max-width:100%; max-height:100%; overflow:hidden; border:0;
+  isolation:isolate; background:#cedee8; color:var(--ink);
+  font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+}
+#room-dialog::backdrop { background:#172f4d }
+#room-scenery { position:absolute; inset:0; z-index:-2; background:#b4c6d0 }
+#room-background { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+#room-background:not([src]) { visibility:hidden }
+#room-scenery::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(0deg,#24497545,transparent 42%),linear-gradient(110deg,#f9f8f016,transparent 65%);
+}
+.room-top { display:flex; position:absolute; inset:2.5% 2.5% auto; align-items:start; justify-content:space-between }
+#room-place,.room-name,.room-axes,.room-letter,#room-close {
+  border:3px solid var(--edge); outline:2px solid #fff9e9; box-shadow:4px 5px 0 #25456955;
+}
+#room-place,#room-close,.room-name { background:#496997; color:white; border-radius:7px; line-height:1 }
+#room-place { font-weight:700; padding:.48em .85em; font-size:clamp(13px,1.5vw,22px) }
+#room-close { padding:2px 10px 6px; font-size:26px }
+.room-portrait { position:absolute; left:0; top:0; width:50%; height:100%; pointer-events:none; }
+#room-portrait { display:block; width:min(61vw,89vh); max-width:none; height:auto; position:absolute; left:50%; top:1.5%; transform:translateX(-50%); filter:drop-shadow(2px 3px 0 #fffaeb) drop-shadow(-2px -1px 0 #fffaeb) drop-shadow(3px 6px 0 #2d53704d); }
+#room-portrait[hidden] { display:none }
+.room-axes { position:absolute; right:3.5%; top:13%; margin:0; min-width:clamp(140px,18.5vw,310px); display:grid; gap:.5em; background:#fffbf1f5; border-radius:13px; padding:.8em 1em; font-weight:750; font-size:clamp(13px,1.55vw,26px) }
+.room-axes div,.room-axes dt { display:flex; align-items:center }
+.room-axes div { justify-content:space-between; gap:1em }
+.room-axes dt { gap:.6em }
+.room-axes i { display:inline-grid; width:1em; place-items:center; color:#e27775; font-family:Georgia,serif; font-style:normal; }
+.room-axes div:nth-child(2) i { color:#d99f24 }
+.room-axes div:nth-child(3) i { color:#639bba }
+.room-axes dd { margin:0; font-variant-numeric:tabular-nums }
+.room-axes dl { margin:0; display:grid; gap:.5em }
+.room-axes .room-feelings { justify-self:end; padding:.25em 0; border:0; border-bottom:1px solid #839ab7; border-radius:0; background:none; box-shadow:none; color:#375777; font:600 clamp(12px,1.1vw,16px)/1.3 'Microsoft YaHei',sans-serif; cursor:pointer }
+#room-reading { position:absolute; right:3.5%; top:41%; z-index:2; text-align:right }
+#room-read-actions { display:flex; justify-content:flex-end; gap:.5em }
+#room-read-actions button { border:2px solid var(--edge); background:var(--paper); box-shadow:2px 3px 0 #25456955; border-radius:6px; color:var(--ink) }
+#room-reading-page { text-align:left; background:var(--paper); border:2px solid var(--edge); border-radius:9px; padding:.85em 1em; margin-top:.4em; width:min(400px,85vw); box-shadow:3px 4px 0 #25456955; max-height:32vh; overflow:auto }
+#room-reading-page div { display:flex; align-items:center; justify-content:space-between; gap:8px }
+#room-fold-reading { background:transparent; padding:0 6px }
+#room-reading-text { white-space:pre-wrap; overflow-wrap:anywhere; margin:.65em 0 0; font-size:14px; line-height:1.55 }
+.room-letter { position:absolute; right:3%; bottom:5.5%; width:53%; border-radius:17px; background:var(--paper); padding:clamp(15px,2vw,34px); }
+.room-name { position:absolute; top:0; left:4%; margin:0; transform:translateY(-63%); padding:.33em 1.15em; font-size:clamp(15px,1.85vw,30px); font-weight:750 }
+.room-conversation { max-height:34vh; min-height:13vh; overflow:auto; scrollbar-width:thin; padding:6px 2px; }
+#room-asked { margin:2px 0 .5em; font-size:clamp(12px,1.05vw,17px); color:#627189; overflow-wrap:anywhere }
+#room-answer { font-weight:650; line-height:1.55; font-size:clamp(17px,2.1vw,35px); white-space:pre-wrap; overflow-wrap:anywhere }
+#room-answer p { margin:0 0 .32em }
+#room-answer img {display:block;max-width:min(100%,250px);max-height:20vh;object-fit:contain;margin:.3em 0;image-rendering:pixelated}
+.inline-kaomoji {
+  display:inline-block; white-space:pre; overflow-wrap:normal; word-break:normal;
+  font-family:"Noto Sans SC","Segoe UI Symbol","Segoe UI",sans-serif;
+  font-size:.94em; font-weight:400; font-synthesis:none; line-height:1.35;
+}
+.accented-eye { display:inline-block; position:relative; }
+.accented-eye::after {
+  content:attr(data-brow); position:absolute; left:50%; top:.27em;
+  transform:translateX(-50%); font:550 .9em/1 "Segoe UI",sans-serif;
+  pointer-events:none; user-select:none;
+}
+.original-accent {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+}
+#room-feedback { font-size:clamp(12px,1vw,15px); color:#6c5873; }
+.room-controls { display:flex; align-items:center; gap:.6em; padding-top:12px; border-top:1px solid #ded9c8; margin-top:10px }
+.room-controls nav { display:flex; gap:3px }
+#room-archive-context:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:.5em; margin-top:.45em; padding:.3em .55em; border-left:3px solid #6b89ac; background:#eaf0f5; font-size:.85em; }
+#room-archive-context span { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#room-clear-archive { padding:1px .3em; color:var(--ink); background:transparent }
+#room-prev,#room-next { border-radius:4px; padding:0 5px; background:transparent; color:var(--edge); font-size:23px; }
+#room-prev:disabled,#room-next:disabled { opacity:.24 }
+#room-compose { flex:1; display:flex; gap:.4em; min-width:0 }
+#room-input { min-width:0; flex:1; resize:none; border:1px solid #bbc6d4; border-radius:7px; padding:.55em .7em; font:inherit; color:var(--ink); background:#fff; }
+#room-send,#room-cancel { background:#45658e; color:white; border-radius:6px; font-weight:650; padding:.55em .9em }
+#room-dialog :focus-visible { outline:3px solid #c8853a; outline-offset:2px }
+@media (max-aspect-ratio:1/1) {
+ .room-portrait { width:74%; height:76%; }
+ #room-portrait { width:min(100vw,72vh); top:2%; }
+ .room-letter { bottom:3%; right:4%; width:92%; }
+ .room-axes { top:10%; right:4%; }
+}

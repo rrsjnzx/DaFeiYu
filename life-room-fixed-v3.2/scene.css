@@ -1,0 +1,25 @@
+:root{color-scheme:light;font-family:"Microsoft YaHei UI",sans-serif;background:#122b49;color:#15395a}*{box-sizing:border-box}body{margin:0}main{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#142d4b}canvas{display:block;max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;cursor:crosshair}#bar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #c4e2ffad;border-radius:18px;padding:6px 9px 6px 16px;background:#f4faffed;box-shadow:0 4px 20px #122b4930;font-size:13px}#status{min-width:116px;margin-right:6px}button{font:inherit;border:0;background:#dceeff;border-radius:12px;color:#205082;padding:7px 13px;cursor:pointer}button:hover{background:#bcdfff}button:disabled{opacity:.5}#panel{position:absolute;top:18px;right:18px;width:285px;padding:19px;background:#f5faffef;border:1px solid white;border-radius:16px;box-shadow:0 8px 32px #13345840;font-size:12px}#panel p{line-height:1.7}#places{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}#places button{font-size:12px;padding:6px 9px}pre{white-space:pre-wrap;font-size:11px;max-height:34vh;overflow:auto;color:#40617e}small{display:block;line-height:1.6;color:#57738e}label{display:flex;align-items:center;gap:5px}body.clean #bar,body.clean #panel{display:none}
+#panel{max-height:calc(100vh - 90px);overflow:auto}#panel select{min-width:0;flex:1;color:inherit}#owner-info{margin:.5em 0;color:#355c78}
+#archive-panel{position:absolute;right:18px;bottom:70px;width:min(410px,calc(100vw - 36px));max-height:56vh;overflow:auto;padding:16px;background:#f5fafff5;border:1px solid #bfdcf5;border-radius:16px;box-shadow:0 8px 32px #13345840;font-size:13px}#archive-panel header,#archive-form div{display:flex;align-items:center;gap:8px}#archive-panel header{justify-content:space-between}#archive-form label{margin:10px 0 7px}#archive-query{min-width:0;flex:1;border:1px solid #a8cce9;border-radius:9px;padding:9px;color:inherit;background:white;font:inherit}#archive-status{line-height:1.6;color:#3a6080}#archive-results article{background:#fff;border:1px solid #d8e7f6;padding:11px;border-radius:10px;margin-top:9px}#archive-results p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}#archive-results small{overflow-wrap:anywhere}body.clean #archive-panel{display:none}
+#bar{max-width:calc(100vw - 20px);overflow-x:auto}
+#spire-mode{font:inherit;color:#205082;background:#edf5fd;border:1px solid #a4c7df;border-radius:10px;padding:5px 4px}
+#bar:has(#spire-mode:not([hidden])) #status{flex:none}
+#leave,.inside-room #fridge,.inside-room #tour,.inside-room .hall-only{display:none}
+.inside-room #leave{display:inline-block}
+#archive-results footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+#archive-results small{display:block;color:#49637e}
+#archive-results .full-source{max-height:23vh;overflow:auto;overscroll-behavior:contain}
+#dish-panel{position:absolute;right:16px;top:16px;z-index:2;width:min(294px,calc(100vw - 32px));padding:16px 18px;border:1px solid #a8cce3;border-radius:15px;background:#fbfcfff7;box-shadow:0 6px 24px #13345833;font-size:14px}
+#dish-panel header,.dish-line,.dish-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#dish-panel header{font-size:17px;margin-bottom:13px}
+#dish-close{padding:2px 9px;font-size:19px}
+.dish-line{margin:9px 0 5px}
+#dish-slots{display:flex;gap:5px}
+#dish-slots i{flex:1;height:13px;border:1px solid #92abc1;border-radius:4px;background:#e1e9f0}
+#dish-slots i.filled{border-color:#a36b28;background:#e9b461;box-shadow:inset 0 2px #ffe0a8}
+#dish-hunger{display:block;width:100%;height:11px;appearance:none;border:0;background:#e1e9f0;border-radius:5px}
+#dish-hunger::-webkit-meter-bar{height:11px;border:0;background:#e1e9f0;border-radius:5px}
+#dish-hunger::-webkit-meter-optimum-value{background:#5798ba;border-radius:5px}
+#dish-hunger[data-urgent=true]::-webkit-meter-optimum-value{background:#c3754e}
+.dish-actions{margin-top:15px}.dish-actions button{flex:1}.dish-actions #dish-add{background:#255a85;color:white}
+#dish-feedback{margin:9px 0 0;line-height:1.5}body.clean #dish-panel{display:none}

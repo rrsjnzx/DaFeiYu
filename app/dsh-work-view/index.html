@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>大肥鱼的工作</title>
+  <link rel="stylesheet" href="view.css">
+  <link rel="stylesheet" href="../../life-room-fixed-v3.2/work-report.css">
+  <script src="view.js" type="module"></script>
+</head>
+<body>
+  <nav aria-label="工作视图">
+    <div class="switch"><button id="dsh" aria-pressed="true">DSH</button><button id="fish" aria-pressed="false">大肥鱼</button><button id="plugins" aria-pressed="false">插件管理</button></div>
+    <div class="context"><button id="follow" hidden>跟随当前工作</button><span id="status" role="status" hidden></span><button id="summon-toggle" aria-expanded="false" aria-controls="summon">叫大肥鱼</button></div>
+  </nav>
+  <div id="summon" hidden>
+    <div id="summon-history" role="log" aria-label="和大肥鱼说的话" aria-live="polite"></div>
+    <form id="summon-form"><label for="summon-text">大肥鱼</label><input id="summon-text" maxlength="4000" autocomplete="off" placeholder="和她说句话…"><button id="summon-send">发送</button></form>
+  </div>
+  <main hidden>
+    <aside><h1>她的工作</h1><input id="filter" aria-label="查找工作" type="search" placeholder="查找工作"><div id="jobs"></div></aside>
+    <article id="details" aria-label="选中工作的记录"></article>
+  </main>
+  <article id="plugin-page" hidden aria-labelledby="plugin-heading">
+    <div class="paper">
+      <header class="plugin-heading"><h2 id="plugin-heading">插件管理</h2><button id="refresh-plugins">刷新</button></header>
+      <p id="plugin-status" class="muted" role="status"></p>
+      <section><h3>用户安装的插件</h3><div id="user-plugins"></div></section>
+      <section><h3>会话动态插件</h3><button id="native-dynamic">打开 Cordis 面板</button><p class="muted">查看本次运行中的定义，启动、停止或移除它们。</p></section>
+      <section><details><summary>DSH 内置组件</summary><div id="builtin-plugins"></div></details></section>
+    </div>
+  </article>
+</body>
+</html>

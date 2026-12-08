@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;background:transparent;overflow:hidden;font-family:'Segoe UI','Microsoft YaHei',sans-serif}
+.pet{height:100dvh;position:relative;--portrait-height:175px}
+.pet[data-mode=outside]{--portrait-height:256px}
+.portrait{position:absolute;bottom:38px;left:7px;right:7px;height:var(--portrait-height);display:grid;place-items:end center;-webkit-app-region:no-drag;user-select:none}
+.portrait img,.portrait video,.portrait canvas{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:auto;max-width:none;height:var(--portrait-height);object-fit:contain;pointer-events:none}
+.portrait video,.portrait canvas{object-fit:fill;opacity:0}.portrait .visible{opacity:1}
+.portrait{transition:transform 220ms ease-out;transform-origin:50% 85%}
+.pet[data-expression=attentive]:not([data-contact=held]):not([data-contact=rubbed]) .portrait{transform:translateY(-3px) rotate(-1deg)}
+.pet[data-expression=reserved]:not([data-contact=held]):not([data-contact=rubbed]) .portrait{transform:translateY(2px) rotate(1.5deg)}
+.pet[data-expression=bright]:not([data-contact=held]):not([data-contact=rubbed]) .portrait{transform:translateY(-2px) rotate(-1.5deg)}
+.pet[data-contact=held] .portrait{transform-origin:50% 12%;animation:held-sway 1.5s ease-in-out infinite;cursor:grabbing}
+.pet[data-mode=outside][data-contact=rubbed] .portrait{transform-origin:50% 80%;animation:rub-reaction .9s ease-in-out infinite}
+.pet[data-mode=home][data-petting=true] .portrait{transform:none}
+.touch-cue{position:absolute;left:var(--touch-x,50%);top:var(--touch-y,25%);z-index:3;pointer-events:none;opacity:0;color:#91b9ef;font:22px 'Segoe UI',sans-serif;text-shadow:0 1px 3px white;transform:translate(-50%,-120%);transition:opacity 140ms ease-out}
+.pet[data-petting=true] .touch-cue{opacity:1;animation:touch-cue .8s ease-in-out infinite}
+@keyframes touch-cue{0%,100%{transform:translate(-50%,-120%) scale(.92)}50%{transform:translate(-50%,-135%) scale(1.05)}}
+@keyframes held-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes rub-reaction{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-2px)}}
+.breathing-fallback{animation:breath 5.4s ease-in-out infinite;transform-origin:center bottom}
+@keyframes breath{0%,100%{transform:translateX(-50%) scaleY(1)}50%{transform:translateX(-50%) scaleY(1.004)}}
+nav{position:absolute;bottom:4px;left:7px;right:7px;height:30px;display:flex;gap:4px;align-items:center;justify-content:center;-webkit-app-region:no-drag}
+button,select{border:1px solid #cad9ee;background:#f3f7fe;color:#526f99;border-radius:12px;padding:4px 6px;font:12px inherit;cursor:pointer;box-shadow:0 2px 6px #284b7c12;white-space:nowrap;flex-shrink:0}
+nav select{width:92px;min-width:0;padding-left:5px;padding-right:0}
+button:hover{background:#e4edfb}button:focus-visible{outline:2px solid #769bc8;outline-offset:2px}button:disabled{opacity:.5}
+[hidden]{display:none!important}
+.speech{position:absolute;bottom:calc(38px + var(--portrait-height) + 5px);left:15px;right:15px;margin:0;padding:9px 13px;border:1px solid #c5d7ed;border-radius:14px;background:#f4f8ff;color:#415d83;box-shadow:0 3px 10px #284b7c16;font-size:12px;line-height:1.55;overflow-wrap:anywhere;-webkit-app-region:no-drag;z-index:1}
+.speech::after{content:"";position:absolute;bottom:-7px;left:50%;width:12px;height:12px;background:#f4f8ff;border-right:1px solid #c5d7ed;border-bottom:1px solid #c5d7ed;transform:rotate(45deg)}
+
+/* Keep a way out visible while only half of the native surface is onscreen. */
+.pet[data-edge=left] nav,.pet[data-edge=left] .speech{left:5px;right:auto;width:145px}
+.pet[data-edge=right] nav,.pet[data-edge=right] .speech{left:auto;right:5px;width:145px}
+.pet[data-edge=left] nav select,.pet[data-edge=right] nav select,.pet[data-edge=left] #pet-left,.pet[data-edge=right] #pet-left,.pet[data-edge=left] #pet-right,.pet[data-edge=right] #pet-right{display:none}

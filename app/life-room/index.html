@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'">
+<title>大肥鱼 · 潮窗小屋</title><link rel="stylesheet" href="room.css"></head>
+<body><main><header><div><span aria-hidden="true" class="window-mark">▦</span><h1 id="location">潮窗小屋</h1></div><nav><button id="back" hidden>回主屋</button><time id="time"></time><button id="arrange" aria-pressed="false">挪家具</button><button id="talk" aria-expanded="false">和她聊聊</button></nav></header>
+<section id="stage" aria-label="互动像素房间"><canvas id="scene" width="996" height="664" tabindex="0" aria-label="点家具或门引导大肥鱼前往"></canvas><div id="hover" hidden></div></section>
+<footer><div><span id="dot"></span><strong id="status">小屋正在打开…</strong></div><select id="where" aria-label="前往地点"></select><button id="go">前往</button><button id="use" hidden>查看</button></footer>
+<section id="panel" hidden><button class="dismiss" id="dismiss" aria-label="收起">×</button><h2 id="panel-title"></h2><p id="panel-text"></p><canvas id="painting" width="28" height="14" aria-label="画架上的像素练习" hidden></canvas><button id="refresh" hidden></button><button id="ask" hidden></button></section>
+<section id="dialog" hidden aria-label="和大肥鱼说话"><img src="art/portrait.webp" alt="大肥鱼"><div class="conversation"><div class="line"><h2>大肥鱼</h2><span id="mood"></span><button id="hide-chat" aria-label="收起聊天">×</button></div><div id="lines" aria-live="polite"></div><form id="say"><input id="input" placeholder="和她说句话…" maxlength="4000" autocomplete="off" aria-label="对大肥鱼说"><button id="send">发送</button><button id="stop" type="button" hidden>停止</button></form></div></section>
+</main><script type="module" src="room.mjs"></script></body></html>
+

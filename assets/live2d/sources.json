@@ -1,0 +1,269 @@
+{
+  "model": {
+    "source": "https://github.com/hjw200775-ops/dsh-live2d-pet/releases/tag/v0.6.5",
+    "archive": "DeepSeek-chan_model_for_dsh-live2d-pet_v1.zip",
+    "sha256": "e661bad675bc1d29213b2906dde8a1e1069ee5b721e9c06a71b6e9317db892bc",
+    "verifiedAgainst": "GitHub Release digest and upstream scripts/fetch-model.mjs MODEL_SHA256",
+    "creator": "神宫凉子 / Kamiya Ryoko",
+    "rigger": "霓虹猫_NeonNeko",
+    "entry": "DeepSeek-chan/大肥鱼.model3.json",
+    "mocVersion": 5,
+    "files": [
+      {
+        "file": "大肥鱼.cdi3.json",
+        "bytes": 53272,
+        "sha256": "24d1a66f530153b2b4c0c528b4bdf305f18ce6aa790d5b8d2612dbb641b0d746"
+      },
+      {
+        "file": "大肥鱼.moc3",
+        "bytes": 16498560,
+        "sha256": "b708e7953db9deeb5bf783643255dee1f3bf20d24786bc287e72d07e1b1052e6"
+      },
+      {
+        "file": "大肥鱼.model3.json",
+        "bytes": 550,
+        "sha256": "ab4fc69a4f7c96a6b245d016061c4edb12cb1f23c442fa28e6f6d118e3c4e2b1"
+      },
+      {
+        "file": "大肥鱼.physics3.json",
+        "bytes": 217421,
+        "sha256": "eb5f6cac515123a8b90ba476c898ffea28ed8b560e7be5fe82e096c5d7e21415"
+      },
+      {
+        "file": "大肥鱼.png",
+        "bytes": 682204,
+        "sha256": "d5833656f9d48b5039e25598e2dd3f2ca59123a78353926d0d8bf0af0ed4b435"
+      },
+      {
+        "file": "大肥鱼.vtube.json",
+        "bytes": 142608,
+        "sha256": "c043da89d41ac372352614612edb11d9506251dc6e1fc45e1c4de74cf6df9566"
+      },
+      {
+        "file": "AdvancedARKitSettings.vbridger",
+        "bytes": 18664,
+        "sha256": "2e7b45b008fbbb362a63a97803b1d8032af11a968f1d50d8f7e2b012e41de11c"
+      },
+      {
+        "file": "DeepSeek-chan  無料Live2Dモデル 利用規約・導入ガイド.txt",
+        "bytes": 7482,
+        "sha256": "c792f8e1c6350a92c026bbebb0621b113be4dd42bd156db375f08831ab63a27a"
+      },
+      {
+        "file": "DeepSeek-chan  Free Live2D Model – Terms of Use & Setup Guide.txt",
+        "bytes": 5890,
+        "sha256": "46be18ca18ea5d9f2a4b7741534e34a197ddef59bd93c0c6fff2c6f05ae7b83a"
+      },
+      {
+        "file": "DeepSeek-chan_Free_Model_PSD_Usage_Guidelines_EN.txt",
+        "bytes": 4894,
+        "sha256": "0c84c2207ced83689ea2f0ca7f2d4bc6502220a0c683001ac37621d8455d4750"
+      },
+      {
+        "file": "DeepSeekちゃん_無料Live2Dモデル_PSD利用ガイドライン_日本語.txt",
+        "bytes": 6163,
+        "sha256": "d8b18da372e6ee4456a71ad69a4708a012e12a90b2e26a4c341e3c30fcbc1f90"
+      },
+      {
+        "file": "INSTALL.txt",
+        "bytes": 1049,
+        "sha256": "5b6b06cb0eb226bfdc3596b36cea777f346083d103d35a654bb9b326eb1da767"
+      },
+      {
+        "file": "items_pinned_to_model.json",
+        "bytes": 454,
+        "sha256": "d6cb7d646e7199049cdddbeb4df6cd97438d1ae07cf8c342fb0e0bebf19fac62"
+      },
+      {
+        "file": "NOTICE.txt",
+        "bytes": 1261,
+        "sha256": "7a1d3e895a992c7160fb21399ce3b9ec3ec513e3265771218a6cfd5691aa8c17"
+      },
+      {
+        "file": "Animation/狗尾草切换出来.motion3.json",
+        "bytes": 2479,
+        "sha256": "e2c664f4fa9343dc09aa4696a8808490033d32515f6c6e3f10fcf1a217e093af"
+      },
+      {
+        "file": "Animation/狗尾草切回默认手.motion3.json",
+        "bytes": 2183,
+        "sha256": "11c67c212c6c54913b0e29e19da9ad11e686e1c7bc38eaa1162423bec2652f6c"
+      },
+      {
+        "file": "Animation/举手保持强调.motion3.json",
+        "bytes": 3059,
+        "sha256": "1ea5a3023316048a7b47971b2791fce4f85947cf5b9ffe7e6ba7a331954c9709"
+      },
+      {
+        "file": "Animation/举手切默认手.motion3.json",
+        "bytes": 1668,
+        "sha256": "16150576534ace55b795a2f22a5571269b0f659306b853d9f6761c3e9b0d0982"
+      },
+      {
+        "file": "Animation/默认手切举手.motion3.json",
+        "bytes": 1881,
+        "sha256": "14825034fe46cb2bb559ad17a2e3a400a34bd62463dda110417858465482d68e"
+      },
+      {
+        "file": "Animation/竖手指切出来动画.motion3.json",
+        "bytes": 2601,
+        "sha256": "a2ce2e5e35568a16c40eb7bf3d1427b5a866de79e054acdeb647a8ad262be63e"
+      },
+      {
+        "file": "Animation/竖手指切回默认.motion3.json",
+        "bytes": 2257,
+        "sha256": "150ca41ed715ed16ccab17aa6ec070fb00944f01620284046f7750b3cafe5278"
+      },
+      {
+        "file": "Animation/脱捕.motion3.json",
+        "bytes": 17616,
+        "sha256": "078151ba18de53fa92d2919109819de0eb06ae1972247155df61c565f9577b0c"
+      },
+      {
+        "file": "Animation/IDLE.motion3.json",
+        "bytes": 35673,
+        "sha256": "f0729db1dcd5792429501bbd683d90eb3155f2f7995b4907c92db6ca1a45f29e"
+      },
+      {
+        "file": "Exp3/＞＜.exp3.json",
+        "bytes": 506,
+        "sha256": "7d1b391c27d00af64820295026b50a168ecc776b5b91f4f4acce1e498f1a9c11"
+      },
+      {
+        "file": "Exp3/爱心眼.exp3.json",
+        "bytes": 206,
+        "sha256": "23caee9addb86b60df81de8f57cd6ecb01e19350ad3289258c6bb5f580a6fb89"
+      },
+      {
+        "file": "Exp3/单片眼镜.exp3.json",
+        "bytes": 207,
+        "sha256": "de94bd932984c81b02552e4dd84149d07d06a27059c8e28741a525652a348e64"
+      },
+      {
+        "file": "Exp3/钢盆.exp3.json",
+        "bytes": 207,
+        "sha256": "3dc30e71fce501df1645a1d3ba6badacfa6fc5cf01bd99b106a483aab86f528d"
+      },
+      {
+        "file": "Exp3/黑框眼镜.exp3.json",
+        "bytes": 207,
+        "sha256": "eab214289464063f327fbe40e56d3f0957895df74dfa30940773d74b69ba0e93"
+      },
+      {
+        "file": "Exp3/黑脸.exp3.json",
+        "bytes": 206,
+        "sha256": "1e229c657f659ca12d5dfff24bdf8302ecb9d6939717bb767db994b5ae1c8753"
+      },
+      {
+        "file": "Exp3/加载.exp3.json",
+        "bytes": 206,
+        "sha256": "051656600ad97eb8b390cc4c57ca9b62d65a278582b96910c47d32d34cab9d7f"
+      },
+      {
+        "file": "Exp3/脸红.exp3.json",
+        "bytes": 206,
+        "sha256": "c763bb15e2cc6273f736011ab0630004054730f045b627cc9f91aba37b1352de"
+      },
+      {
+        "file": "Exp3/流泪.exp3.json",
+        "bytes": 206,
+        "sha256": "69c88091fcde8048cfb5183aef2783ce8ac76d70f375a40ed5a2f9e2f6e92642"
+      },
+      {
+        "file": "Exp3/流冷汗.exp3.json",
+        "bytes": 207,
+        "sha256": "adca6558c134883cb76e7eaa64c49f1727d7776c2c1d20a2ef62c6ae3ba4a760"
+      },
+      {
+        "file": "Exp3/默认体型.exp3.json",
+        "bytes": 210,
+        "sha256": "7a42ec190079842c1d3d59772cfdb2f654aaf76ddd0f9c7c01cc62db67e7fc68"
+      },
+      {
+        "file": "Exp3/前倾.exp3.json",
+        "bytes": 213,
+        "sha256": "3aff2f8540bc4bee8b4bc93ae4f1eed934d69d020d4864035ab5a3f3caa9c16b"
+      },
+      {
+        "file": "Exp3/圈圈眼.exp3.json",
+        "bytes": 506,
+        "sha256": "ac2b985137b68a783e20cad714efc19792701128c4a9b45b507011d1a5431a69"
+      },
+      {
+        "file": "Exp3/裙子切换.exp3.json",
+        "bytes": 211,
+        "sha256": "c06ae9cb9f3b5781bb4227b0072778035d417ce3784e589280cd73f93ddc7dd9"
+      },
+      {
+        "file": "Exp3/竖食指关.exp3.json",
+        "bytes": 211,
+        "sha256": "f9a09596196b4656e06e33da191e6e29c349dc1fe680398d24df904c1a0d5e3d"
+      },
+      {
+        "file": "Exp3/竖食指开.exp3.json",
+        "bytes": 316,
+        "sha256": "e29a862a6116d5b5c9219e97b813867286de1e1050b81efda575c70fbd8a20b1"
+      },
+      {
+        "file": "Exp3/体型1.exp3.json",
+        "bytes": 225,
+        "sha256": "62cef16db8f6cf6e9d045227bc4cfac31149fe7a5630e273e09e49a0caab520d"
+      },
+      {
+        "file": "Exp3/体型2.exp3.json",
+        "bytes": 210,
+        "sha256": "227589ae8ef49a474d9c8f685836e1031f8621d235b702df516e4da6da1307a3"
+      },
+      {
+        "file": "Exp3/兔牙.exp3.json",
+        "bytes": 206,
+        "sha256": "32f48bd4a9db1f80219a00340e4215c2386cb3c3fe97c848b7defca8f0d5c335"
+      },
+      {
+        "file": "Exp3/脱鞋.exp3.json",
+        "bytes": 210,
+        "sha256": "f59c3ebd420003d4ac619ecf36e8fc2460d9cdf33568213d724a976fed1c0c31"
+      },
+      {
+        "file": "Exp3/尾巴开关.exp3.json",
+        "bytes": 211,
+        "sha256": "0118f5eeca18022c5f498d666a78bd587bb82475e308545c304c65e283e6ec0f"
+      },
+      {
+        "file": "Exp3/屑屑眼.exp3.json",
+        "bytes": 406,
+        "sha256": "5dad811717ed3ef8cb26aa4b7b0cc96de5cb03623a5d389434867b82123eaf17"
+      },
+      {
+        "file": "Exp3/胸口衣服.exp3.json",
+        "bytes": 210,
+        "sha256": "f8b3106ca0304a414cf616ac16743aba2adcf4bb3b73018e1ef98b0bb8ea7706"
+      },
+      {
+        "file": "大肥鱼.4096/texture_00.png",
+        "bytes": 10462576,
+        "sha256": "a94e61d0f5a857b0c860b65d6c844b3f7dbb9e0dd53a72c21bc29a544ae48652"
+      },
+      {
+        "file": "大肥鱼.4096/texture_01.png",
+        "bytes": 13210527,
+        "sha256": "b2e32a429ed8cf37570959a4cddff9d1e5b83f70996317423da8fb6cf4c85e0d"
+      },
+      {
+        "file": "大肥鱼.4096/texture_02.png",
+        "bytes": 2264052,
+        "sha256": "48b3ed2c2217cbe2c3dfe966eb40e9fadf364d3f1cb9b4a231552c07766269ba"
+      },
+      {
+        "file": "大肥鱼.4096/texture_03.png",
+        "bytes": 18625369,
+        "sha256": "735e75a1b8fd56a936152d9a3510a361ebe369658ac43e6210a2fd06dcbc79b8"
+      },
+      {
+        "file": "大肥鱼.4096/texture_04.png",
+        "bytes": 1148818,
+        "sha256": "02c90105162388eb2cd37c8171a4dd569b4c3a044d3451de4d62c0c816fbafc2"
+      }
+    ]
+  }
+}

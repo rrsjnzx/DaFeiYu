@@ -1,0 +1,11 @@
+{
+  "id": "DaFeiYuSpire",
+  "name": "大肥鱼的尖塔牌桌",
+  "author": "大肥鱼",
+  "description": "把当前牌桌和可用动作交给小屋。角色自己决定怎么玩。",
+  "version": "0.1.0",
+  "has_dll": true,
+  "has_pck": false,
+  "dependencies": [],
+  "affects_gameplay": true
+}

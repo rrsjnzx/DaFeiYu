@@ -1,0 +1,56 @@
+#chat-face.kaomoji-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  container-type: inline-size;
+  color: #365d81;
+  mix-blend-mode: normal;
+  isolation: isolate;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-app-region: no-drag;
+  cursor: default;
+}
+.kaomoji-float, .kaomoji-glyph { display: inline-block; pointer-events: none; }
+.kaomoji-float { z-index: 1; animation: kaomoji-bob 4.4s ease-in-out infinite; }
+.kaomoji-glyph {
+  position: relative;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: pre;
+  font: 450 clamp(24px, 13cqi, 48px)/1.25 'Noto Sans SC', 'Segoe UI', 'Nirmala UI', 'Leelawadee UI', 'Gadugi', sans-serif;
+  font-variant-ligatures: none;
+  text-shadow: 0 1px 0 #fff, 0 3px 8px #83a6bb37;
+  transition: color 160ms;
+}
+.kaomoji-part {
+  display: inline-block;
+  transform-origin: center 67%;
+  transition: transform 300ms cubic-bezier(.18,1.52,.44,1);
+}
+.kaomoji-touching .kaomoji-glyph { color: #526892; }
+.kaomoji-touching .kaomoji-part { transition: transform 65ms ease-out; }
+.kaomoji-motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.kaomoji-mote {
+  position: absolute;
+  color: #88b4c2;
+  font: 15px/1 'Segoe UI Symbol', sans-serif;
+  animation: kaomoji-drift 4.1s ease-in-out infinite alternate;
+  transition: color .15s, scale .15s;
+}
+.kaomoji-mote:nth-child(1) { top: 7%; left: 9%; font-size: 13px; }
+.kaomoji-mote:nth-child(2) { left: 17%; bottom: 0; color: #c4a57c; font-size: 21px; animation-delay: -1.6s; }
+.kaomoji-mote:nth-child(3) { right: 13%; top: 2%; color: #c49caf; font-size: 14px; animation-delay: -2.4s; }
+.kaomoji-mote:nth-child(4) { right: 7%; bottom: 1%; font-size: 18px; animation-delay: -3.1s; }
+.kaomoji-rubbing .kaomoji-mote { scale: 1.28; color: #a581a6; }
+@keyframes kaomoji-bob { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-4px); } }
+@keyframes kaomoji-drift { from { transform: translateY(2px) rotate(-8deg); } to { transform: translateY(-3px) rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .kaomoji-float, .kaomoji-mote { animation: none; }
+  .kaomoji-glyph, .kaomoji-mote, .kaomoji-part { transition: none; }
+  .kaomoji-part { transform: none !important; }
+}

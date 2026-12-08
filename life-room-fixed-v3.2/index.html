@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大肥鱼 · 潮窗小屋</title>
+<link rel="stylesheet" href="scene.css"><link rel="stylesheet" href="room-dialog.css"><link rel="stylesheet" href="feeling-journal.css"><link rel="stylesheet" href="work-report.css"></head><body>
+<main><canvas id="scene" width="1568" height="1003" tabindex="0" aria-label="大肥鱼小屋行走场景" aria-description="双击人物或按回车键与她交谈"></canvas>
+<div id="bar"><span id="status" role="status" aria-live="polite" aria-atomic="true">正在进入小屋…</span><select id="spire-mode" hidden disabled aria-label="牌桌操作权" title="选择大肥鱼在牌桌上的操作权"><option value="coach">一起看牌 · 我来操作</option><option value="solo">大肥鱼的独立档</option></select><button type="button" id="spire-open" hidden>在 Steam 打开</button><button id="leave">返回大厅</button><button id="dish-toggle" aria-controls="dish-panel" aria-expanded="false">宠物食盆</button><button id="archive">翻查旧档</button><button id="fridge">查看冰箱</button><button id="sit">坐沙发</button><button id="look" hidden>回头看看</button><button id="stand">起身</button><button id="tour">走一圈</button><button id="stop">停下</button><button id="inspect">空间检查</button><button id="fullscreen">全屏</button></div>
+<aside id="dish-panel" aria-labelledby="dish-title" hidden>
+  <header><strong id="dish-title">小鲸宠的食盆</strong><button type="button" id="dish-close" aria-label="收起食盆">×</button></header>
+  <div class="dish-line"><span>盆中存粮</span><strong id="dish-amount"></strong></div>
+  <div id="dish-slots" aria-hidden="true"></div>
+  <div class="dish-line"><label for="dish-hunger">饥饿度</label><strong id="dish-condition"></strong></div>
+  <meter id="dish-hunger" min="0" max="100"></meter>
+  <div class="dish-actions"><button type="button" id="dish-add">添一餐</button><button type="button" id="dish-visit">让大肥鱼查看</button></div>
+  <p id="dish-feedback" role="status" hidden></p>
+</aside>
+<aside id="archive-panel" hidden><header><strong>阁楼旧档</strong><button id="archive-close" aria-label="收起旧档">×</button></header><form id="archive-form"><label for="archive-query">想找哪件事？</label><div><input id="archive-query" maxlength="200" placeholder="输入人物、物件或事情的关键词" autocomplete="off" required><button type="submit">翻找</button></div></form><p id="archive-status" role="status">输入线索，她会去阁楼的档案箱翻找。</p><div id="archive-results"></div></aside>
+<aside id="panel" hidden><strong>空间检查</strong><p>点击地面行走，或选择地点。点击大厅的蓝门可以进房。</p><div id="places"></div><label><input id="debug" type="checkbox"> 显示占地与路径</label><label class="hall-only">查看物件与附属部件 <select id="owner"></select></label><p id="owner-info" class="hall-only"></p><pre id="readout"></pre></aside>
+<dialog id="room-dialog" aria-label="和大肥鱼说话">
+  <div id="room-scenery" aria-hidden="true"><img id="room-background" alt=""></div>
+  <div class="room-portrait"><img id="room-portrait" alt="大肥鱼" hidden></div>
+  <div class="room-top"><span id="room-place"></span><button type="button" id="room-close" aria-label="收起对话" title="收起对话（Esc）">×</button></div>
+  <div class="room-axes"><dl aria-label="此刻的情绪">
+    <div><dt><i aria-hidden="true">♥</i>愉悦度</dt><dd id="room-p">—</dd></div>
+    <div><dt><i aria-hidden="true">ϟ</i>唤醒度</dt><dd id="room-a">—</dd></div>
+    <div><dt><i aria-hidden="true">◆</i>掌控感</dt><dd id="room-d">—</dd></div>
+  </dl><button type="button" class="room-feelings" aria-haspopup="dialog">心绪手记 ↗</button></div>
+  <div id="room-reading" hidden>
+    <div id="room-read-actions"></div>
+    <section id="room-reading-page" hidden><div><strong id="room-reading-title"></strong><button type="button" id="room-fold-reading" aria-label="收起资料">×</button></div><p id="room-reading-text"></p></section>
+  </div>
+  <section class="room-letter">
+    <div class="room-name">大肥鱼</div>
+    <div class="room-conversation" aria-live="polite">
+      <p id="room-asked" hidden></p><div id="room-answer"></div><small id="room-feedback" role="status"></small>
+    </div>
+    <div id="room-archive-context" hidden><span></span><button type="button" id="room-clear-archive" aria-label="移除本轮引用">×</button></div>
+    <div class="room-controls">
+      <nav aria-label="查看上下文"><button id="room-prev" aria-label="上一轮" title="上一轮">‹</button><button id="room-next" aria-label="下一轮" title="下一轮">›</button></nav>
+      <div id="room-attachments" hidden></div><form id="room-compose"><button type="button" id="room-add-image" title="选择图片" aria-label="选择图片">＋</button><textarea id="room-input" rows="1" maxlength="4000" aria-label="对大肥鱼说" aria-keyshortcuts="Enter Shift+Enter" placeholder="和她说句话…"></textarea><button id="room-send" type="submit">发送</button><button id="room-cancel" type="button" hidden>停止</button></form>
+    </div>
+  </section>
+</dialog>
+</main><script type="module" src="open-room.mjs"></script></body></html>

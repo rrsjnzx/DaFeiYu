@@ -1,0 +1,16 @@
+.work-report {
+  box-sizing:border-box; max-width:100%; min-width:0; margin:.55em 0 .2em;
+  color:#274762; background:#f5f8fb; border:1px solid #c1d1df; border-radius:8px;
+  font:400 14px/1.55 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  overflow-wrap:anywhere; white-space:normal;
+}
+.work-report-heading {display:list-item; padding:.52em .75em; cursor:pointer; color:#365978; letter-spacing:normal; list-style:disclosure-closed inside;}
+.work-report[open] > .work-report-heading {list-style-type:disclosure-open;}
+.work-report-heading::marker {font-size:.8em;color:#547797;}
+.work-report-heading:focus-visible {outline:2px solid #376b9a;outline-offset:-2px;border-radius:7px;}
+.work-report-title {font-weight:650;}
+.work-report-status {display:inline-block; margin-inline-start:.6em; padding:.05em .45em; border-radius:4px; background:#e1eaf2; color:#3c5870; font-size:.84em;}
+.work-report-content {margin:0 .75em; padding:.6em 0 .65em; border-top:1px solid #d4e0e9;}
+.work-report-body {white-space:pre-wrap; user-select:text;}
+.work-report-files {margin:.5em 0 0; padding-inline-start:1.35em; color:#345b7b; font-size:.93em; user-select:text;}
+.work-report-files:first-child {margin-top:0;}
